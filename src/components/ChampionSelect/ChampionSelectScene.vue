@@ -12,7 +12,6 @@ import PickCard from './PickCard.vue'
 import CenterPanel from './CenterPanel.vue'
 import FearlessBanBar from './FearlessBanBar.vue'
 import CoachDisplay from './CoachDisplay.vue'
-import EventBrandPlate from './EventBrandPlate.vue'
 import { CHAMPION_SELECT_TIMING, milliseconds } from './championSelectTiming'
 import {
   resolveHybridChampionModelStatus,
@@ -400,11 +399,6 @@ watch(isActive, (active) => {
               <BanRow :bans="blueBans" team="blue" />
               <CoachDisplay :team="blueTeam" side="blue" />
             </div>
-            <EventBrandPlate
-              :meta-data="frozenData.metaData"
-              :event-logo-url="eventLogoUrl"
-              :event-name="eventName"
-            />
             <div class="ban-cluster">
               <CoachDisplay :team="redTeam" side="red" />
               <BanRow :bans="redBans" team="red" />
@@ -563,8 +557,7 @@ watch(isActive, (active) => {
 /* full-width flex wrapper: shrink-to-fit at left:50% would cap the bar at
    960px and force extra wrapping once fearless games pile up. The fearless
    ban strip runs edge-to-edge at the very top; the studio background's caster
-   cameras sit directly below it, so nothing else may hang from this strip
-   (the sponsor plate lives in the bottom block for that reason). */
+   cameras sit directly below it, so nothing else may hang from this strip. */
 .fearless-wrap {
   position: absolute;
   top: 0;
@@ -588,13 +581,10 @@ watch(isActive, (active) => {
   z-index: 2;
 }
 
-/* three columns: ban clusters pushed to the edges, the sponsor plate centered
-   between them. Everything bottom-aligns so the plate sits flush on the phase
-   timer bar (its tab styling depends on that) while the clusters keep their
-   6px breathing room via their own margin. */
+/* Ban clusters sit at opposite edges above the phase timer bar. */
 .ban-strip {
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: 1fr 1fr;
   align-items: end;
   padding: 8px 16px 0;
 }
@@ -843,17 +833,6 @@ watch(isActive, (active) => {
   transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1) 0.85s;
 }
 
-/* 3b — sponsor plate rises from behind the timer bar right after the wipe */
-.scene-enter-from .brand-plate {
-  opacity: 0;
-  transform: translateY(30px);
-}
-.scene-enter-active .brand-plate {
-  transition:
-    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1) 0.95s,
-    opacity 0.3s ease 0.95s;
-}
-
 /* 4 — ban slots pop in, staggered outward */
 .scene-enter-from :deep(.ban-slot) {
   opacity: 0;
@@ -931,15 +910,6 @@ watch(isActive, (active) => {
 }
 .scene-leave-to :deep(.coach-plate) {
   transform: translateY(110%);
-  opacity: 0;
-}
-.scene-leave-active .brand-plate {
-  transition:
-    transform 0.25s ease-in,
-    opacity 0.25s ease;
-}
-.scene-leave-to .brand-plate {
-  transform: translateY(30px);
   opacity: 0;
 }
 .scene-leave-active :deep(.ban-slot) {

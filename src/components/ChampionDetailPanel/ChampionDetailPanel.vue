@@ -331,7 +331,7 @@ function runeIcon(rune: championRuneStat): string {
           </div>
           <div v-else key="stats" class="stat-grid">
             <StatCell icon="sword" color="#e08a3c" :value="fmt(detail.stats.attackDamage)" />
-            <StatCell icon="sparkle" color="#a267e0" :value="fmt(detail.stats.abilityPower)" />
+            <StatCell icon="sparkle" color="#26614d" :value="fmt(detail.stats.abilityPower)" />
             <StatCell icon="shield" color="#d4af37" :value="fmt(detail.stats.armor)" />
             <StatCell icon="circle-shield" color="#4f8fe0" :value="fmt(detail.stats.magicResist)" />
             <StatCell

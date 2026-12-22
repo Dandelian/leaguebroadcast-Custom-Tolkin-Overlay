@@ -25,20 +25,32 @@ const clampedPct = computed(() => {
   if (!Number.isFinite(pct)) return 0
   return Math.min(100, Math.max(0, pct))
 })
+
+const fillStyle = computed(() =>
+  props.fillColor.trim().startsWith('linear-gradient')
+    ? { background: props.fillColor }
+    : { 'background-color': props.fillColor }
+)
+
+const trackStyle = computed(() =>
+  props.fillColor.trim().startsWith('linear-gradient')
+    ? { 'background-color': '#1f3b32' }
+    : {
+        'background-color':
+          'color-mix(in srgb, ' + props.fillColor + ' 50%, rgba(0, 0, 0, 0.5))',
+      }
+)
 </script>
 
 <template>
   <div
     class="progress-bar-track"
-    :style="{
-      'background-color': 'color-mix(in srgb, ' + fillColor + ' 50%, rgba(0, 0, 0, 0.5))',
-      '--progress-pct': clampedPct + '%',
-    }"
+    :style="{ ...trackStyle, '--progress-pct': clampedPct + '%' }"
   >
     <div
       class="h-full"
       :style="{
-        'background-color': fillColor,
+        ...fillStyle,
         width: 'var(--progress-pct)',
         transition: noTransition ? 'none' : 'width 0.5s ease-in-out',
         //start from the right if mirror is true

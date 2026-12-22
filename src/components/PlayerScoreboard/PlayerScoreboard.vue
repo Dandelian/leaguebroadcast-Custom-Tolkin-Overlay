@@ -133,9 +133,26 @@ onUnmounted(() => {
 
 <style lang="css" scoped>
 #player-scoreboard {
+  isolation: isolate;
   display: grid;
   grid-template-columns: 1fr;
   grid-template-rows: 1fr;
+}
+
+#player-scoreboard::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 auto 0 -176px;
+  /* Span from the left L-frame edge to the right minimap-frame edge. */
+  width: calc(100% + 372.36px);
+  background: linear-gradient(
+    to top,
+    var(--surface-strong) 0%,
+    var(--surface-strong) 25%,
+    transparent 100%
+  );
+  pointer-events: none;
 }
 
 .player-grid {

@@ -3,7 +3,7 @@ import { computed } from 'vue'
 import type { championSelectTeam } from '@bluebottle_gg/league-broadcast-client'
 import { useClient } from '@/client'
 import { handleImageError, handleImageLoad } from '@/utils/imageUtils'
-import projectLogo from '@/assets/blue_bottle-logo-color-bright_outline.svg?url'
+import tolkinLogo from '@/assets/tolkin-logo-bone.png'
 
 const props = defineProps<{
   blueTeam: championSelectTeam
@@ -64,8 +64,7 @@ function dotFilled(team: championSelectTeam, i: number) {
       </div>
     </div>
 
-    <!-- title sponsor between the teams (order puts it visually in the middle) -->
-    <img class="brand-center" :src="projectLogo" alt="BlueBottle" />
+    <img class="brand-center" :src="tolkinLogo" alt="Tolkin" />
   </div>
 </template>
 

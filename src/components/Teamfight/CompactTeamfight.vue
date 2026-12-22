@@ -2,8 +2,7 @@
 import { useIngameSelector } from '@/composables/useIngame'
 import { Team } from '@bluebottle_gg/league-broadcast-client'
 import { computed } from 'vue'
-import projectLogo from '@/assets/blue_bottle-logo-color-bright_outline.svg?url'
-import broadcastLogo from '@/assets/leaguebroadcast-logo_text-color-bright_outline.png'
+import tolkinLogo from '@/assets/tolkin-logo-bone.png'
 import TeamfightPlayerEntry from './TeamfightPlayerEntry.vue'
 
 const teamfight = useIngameSelector((state) => state.gameData.teamfightDamageOverview)
@@ -40,8 +39,7 @@ const redOrder = (index: number) => index
         </TeamfightPlayerEntry>
       </div>
       <div class="teamfight-logo">
-        <img :src="projectLogo" class="teamfight-logo-emblem" alt="BlueBottle" />
-        <img :src="broadcastLogo" class="teamfight-logo-lockup" alt="League Broadcast" />
+        <img :src="tolkinLogo" class="teamfight-logo-emblem" alt="Tolkin" />
       </div>
 
       <div class="team-container chaos">
@@ -129,11 +127,6 @@ const redOrder = (index: number) => index
 .teamfight-logo-emblem {
   width: 44px;
   height: 44px;
-}
-
-.teamfight-logo-lockup {
-  width: 84px;
-  object-fit: contain;
 }
 
 .slide-down-enter-active {

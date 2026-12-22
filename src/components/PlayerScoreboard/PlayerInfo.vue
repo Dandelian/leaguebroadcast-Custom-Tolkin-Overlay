@@ -210,7 +210,7 @@ const resourceColor = computed(() => {
         <!-- XP Bar-->
         <ProgressBar
           class="w-full"
-          :fill-color="'purple'"
+          :fill-color="'linear-gradient(135deg, #1f3b32, #26614d)'"
           :mirror="mirror"
           :progress-pct="xpProgress"
         />

@@ -4,7 +4,6 @@
  * at the scene boundary.
  */
 export const CHAMPION_SELECT_TIMING = {
-  brandRotationMs: 10_000,
   lockIn: {
     banFlashMs: 2_200,
     pickFeatureMs: 2_400,

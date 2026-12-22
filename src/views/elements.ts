@@ -21,7 +21,7 @@ import RuneDisplay from '@/components/SidePanel/RuneDisplay.vue'
 import SideInfoPage from '@/components/SideInfoPage/SideInfoPage.vue'
 import DamageSidebar from '@/components/DamageSidebar/DamageSidebar.vue'
 import TwitchSidebar from '@/components/TwitchSidebar/TwitchSidebar.vue'
-import leagueBroadcastLogo from '@/assets/leaguebroadcast-logo_text-color-bright_outline.png'
+import tolkinLogo from '@/assets/tolkin-logo-bone.png'
 import SmiteReaction from '@/components/SmiteReaction/SmiteReaction.vue'
 import KillFeed from '@/components/KillFeed/KillFeed.vue'
 import Announcer from '@/components/Announcer/Announcer.vue'
@@ -143,8 +143,8 @@ export const elements: ElementDef[] = [
         class: 'overlay-side-info',
         props: {
           direction: 'incoming',
-          footerLogo: leagueBroadcastLogo,
-          footerName: 'League Broadcast',
+          footerLogo: tolkinLogo,
+          footerName: 'Tolkin',
         },
       },
     ],
@@ -158,8 +158,8 @@ export const elements: ElementDef[] = [
         class: 'overlay-side-info',
         props: {
           direction: 'outgoing',
-          footerLogo: leagueBroadcastLogo,
-          footerName: 'League Broadcast',
+          footerLogo: tolkinLogo,
+          footerName: 'Tolkin',
         },
       },
     ],

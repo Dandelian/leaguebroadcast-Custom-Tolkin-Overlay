@@ -8,7 +8,7 @@ import {
   buildIncomingDamage,
   buildOutgoingDamage,
 } from '@/components/DamageSidebar/damageSidebarData'
-import leagueBroadcastLogo from '@/assets/leaguebroadcast-logo_text-color-bright_outline.png'
+import tolkinLogo from '@/assets/tolkin-logo-bone.png'
 import Scoreboard from '@/components/Scoreboard/Scoreboard.vue'
 import GoldGraph from '@/components/GoldGraph/GoldGraph.vue'
 import GoldEfficiency from '@/components/GoldEfficiency/GoldEfficiency.vue'
@@ -105,8 +105,8 @@ const objectiveDamageVisible = useIngameSelector(
     <DamageSidebar
       :suppressed="twitchOccupied || objectiveDamageVisible || objectiveSidebarOccupied"
       class="overlay-side-info"
-      :footer-logo="leagueBroadcastLogo"
-      footer-name="League Broadcast"
+      :footer-logo="tolkinLogo"
+      footer-name="Tolkin"
       @occupancy="sidebarOccupied = $event"
     />
     <ObjectiveDamage

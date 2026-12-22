@@ -1,5 +1,5 @@
 /**
- * Pure parser for LeagueBroadcast's native post-game route URIs.
+ * Pure parser for native post-game route URIs.
  *
  * The backend broadcasts a route string (via `onPostGameEvents.onRouteUpdate`)
  * whenever the operator switches the active post-game analysis view. This maps

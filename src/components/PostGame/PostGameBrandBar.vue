@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import broadcastLogo from '@/assets/leaguebroadcast-logo_text-color-bright_outline.png'
+import tolkinLogo from '@/assets/tolkin-logo-bone.png'
 import { useEventBranding } from '@/composables/useEventBranding'
 
 const { eventLogoUrl, eventName } = useEventBranding()
@@ -14,7 +14,7 @@ const { eventLogoUrl, eventName } = useEventBranding()
       :alt="eventName ? `${eventName} logo` : 'Event logo'"
     />
     <span v-if="eventLogoUrl" class="rule" />
-    <img class="project-logo" :src="broadcastLogo" alt="League Broadcast" />
+    <img class="project-logo" :src="tolkinLogo" alt="Tolkin" />
   </div>
 </template>
 

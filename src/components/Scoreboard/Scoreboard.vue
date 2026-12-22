@@ -6,7 +6,7 @@ import TeamObjectiveRow from './TeamObjectiveRow.vue'
 import DragonBuffBanner from './DragonBuffBanner.vue'
 import ObjectiveBountyBand from './ObjectiveBountyBand.vue'
 import { GameState } from '@bluebottle_gg/league-broadcast-client'
-import projectLogo from '@/assets/blue_bottle-logo-color-bright_outline.svg?url'
+import tolkinLogo from '@/assets/tolkin-logo-bone.png'
 
 const scoreboard = useIngameSelector((s) => s.gameData.scoreboard)
 const players = useIngameSelector((s) => s.gameData.scoreboardBottom)
@@ -42,7 +42,7 @@ const gameTime = computed(() => {
             :best-of="scoreboard.bestOf"
             :enemy-team-gold="red.gold"
           />
-          <img :src="projectLogo" class="center-logo" alt="BlueBottle" />
+          <img :src="tolkinLogo" class="center-logo" alt="Tolkin" />
           <TeamRow
             style="grid-column: 3"
             :team="red"

@@ -6,7 +6,7 @@ import {
   type ingameSideInfoPageRow,
 } from '@bluebottle_gg/league-broadcast-client'
 import { useIngameSelector } from '@/composables/useIngame'
-import broadcastLogo from '@/assets/leaguebroadcast-logo_text-color-bright_outline.png'
+import tolkinLogo from '@/assets/tolkin-logo-bone.png'
 import SideInfoRow from './SideInfoRow.vue'
 import { playerDisplayName } from '@/utils/playerDisplayName'
 
@@ -98,8 +98,7 @@ function clearAfterLeave() {
       </div>
 
       <footer class="panel-footer">
-        <span>PRESENTED BY </span>
-        <img :src="broadcastLogo" alt="League Broadcast" />
+        <img :src="tolkinLogo" alt="Tolkin" />
       </footer>
     </aside>
   </Transition>
@@ -191,17 +190,8 @@ h2 {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
   background: black;
   border-top: 3px solid var(--broadcast-accent);
-}
-
-.panel-footer span {
-  color: rgb(255 255 255 / 0.76);
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 1;
-  text-transform: uppercase;
 }
 
 .panel-footer img {

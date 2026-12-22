@@ -25,13 +25,7 @@ const isInGame = useIsInGame()
      * --accent-reach (registered below) sets where the accent hands over to
      * black; animating it makes the two corner fills slowly swell and recede.
      */
-  background: linear-gradient(
-    var(--accent-angle) in oklab,
-    var(--broadcast-accent) 0%,
-    rgba(0, 0, 0, 1) var(--accent-reach),
-    rgba(0, 0, 0, 1) calc(100% - var(--accent-reach)),
-    var(--broadcast-accent) 100%
-  );
+  background: var(--broadcast-gradient);
   /* different periods so the two motions drift in and out of phase */
   animation:
     accent-breathe 20s ease-in-out infinite,

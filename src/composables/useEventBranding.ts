@@ -10,7 +10,7 @@ export interface EventBranding {
 }
 
 /**
- * Current event identity backed by LeagueBroadcast's active season. Reloads
+ * Current event identity backed by the active season. Reloads
  * when the pre-game connection returns so a backend restart or season switch
  * does not leave a stale hardcoded mark on air.
  */

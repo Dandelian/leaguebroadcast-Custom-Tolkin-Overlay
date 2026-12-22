@@ -9,7 +9,7 @@ import MidIcon from '@/assets/lane/mid-placeholder-cropped.svg?url'
 import ADCIcon from '@/assets/lane/bot-placeholder-cropped.svg?url'
 import SupportIcon from '@/assets/lane/sup-placeholder-cropped.svg?url'
 
-import logoUrl from '@/assets/leaguebroadcast-logo_text-color-bright_outline.png'
+import tolkinLogo from '@/assets/tolkin-logo-bone.png'
 import { useClient } from '@/client'
 import { playerDisplayName } from '@/utils/playerDisplayName'
 
@@ -137,7 +137,7 @@ function getRoleStyle(index: number) {
         </transition>
       </div>
       <div class="powered-by-panel">
-        <img :src="logoUrl" alt="League Broadcast" class="h-6 object-contain" />
+        <img :src="tolkinLogo" alt="Tolkin" class="h-6 object-contain" />
       </div>
     </div>
   </Transition>

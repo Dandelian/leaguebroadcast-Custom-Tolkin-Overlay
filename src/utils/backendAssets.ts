@@ -30,7 +30,7 @@ export function resolveEventBranding(
   season: Pick<seasonData, 'iconUri' | 'seasonName'>,
 ): ResolvedEventBranding {
   return {
-    // LeagueBroadcast replaces the event icon at a stable cache path. A unique
+    // The backend replaces the event icon at a stable cache path. A unique
     // URL per branding reload prevents a cached 404/non-CORS response from
     // permanently forcing the name fallback in CanvasTexture/WebGL consumers.
     eventLogoUrl: resolveBackendAssetUrl(client, season.iconUri, { cacheBust: true }),

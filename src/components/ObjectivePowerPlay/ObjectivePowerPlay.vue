@@ -5,8 +5,7 @@ import { computed, ref, watch } from 'vue'
 import { usePowerPlaySlot } from '@/composables/usePowerPlayStack'
 import Baron from '@/assets/baron/baron.png'
 import Elder from '@/assets/dragon/elder.png'
-import ProjectLogo from '@/assets/blue_bottle-logo-color-bright_outline.svg?url'
-import BroadcastLogo from '@/assets/leaguebroadcast-logo_text-color-bright_outline.png'
+import tolkinLogo from '@/assets/tolkin-logo-bone.png'
 import { handleImageError, handleImageLoad } from '@/utils/imageUtils'
 
 const props = withDefaults(
@@ -156,8 +155,7 @@ usePowerPlaySlot(
 
         <!-- Project brand rail: enters as a full-card splash, collapses into a side rail -->
         <div class="brand-rail">
-          <p class="presented-by">presented by</p>
-          <img :src="ProjectLogo" alt="BlueBottle" class="brand-rail-logo" />
+          <img :src="tolkinLogo" alt="Tolkin" class="brand-rail-logo" />
         </div>
       </div>
 
@@ -191,13 +189,12 @@ usePowerPlaySlot(
         </div>
 
         <div class="brand-rail static">
-          <img :src="ProjectLogo" alt="BlueBottle" class="brand-rail-logo" />
+          <img :src="tolkinLogo" alt="Tolkin" class="brand-rail-logo" />
         </div>
 
         <!-- Accent outro: the project color takes over before the card fades out -->
         <div class="completion-splash">
-          <p class="presented-by splash-text">presented by</p>
-          <img :src="BroadcastLogo" alt="League Broadcast" class="splash-logo" />
+          <img :src="tolkinLogo" alt="Tolkin" class="splash-logo" />
         </div>
       </div>
     </Transition>
@@ -321,36 +318,6 @@ usePowerPlaySlot(
 .brand-rail.static,
 .brand-rail.static .brand-rail-logo {
   animation: none;
-}
-
-.presented-by {
-  width: 100%;
-  text-align: center;
-  color: white;
-  font-size: 12px;
-  font-weight: 400;
-  line-height: 1;
-  height: 12px;
-  margin-bottom: 8px;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  white-space: nowrap;
-  animation: presented-fade-out 0.25s ease 1.3s both;
-}
-
-/* fade out and give the space back so the logo re-centers for the rail collapse */
-@keyframes presented-fade-out {
-  from {
-    opacity: 1;
-    height: 12px;
-    margin-bottom: 8px;
-  }
-
-  to {
-    opacity: 0;
-    height: 0px;
-    margin-bottom: 0px;
-  }
 }
 
 /* Brand sheen: a narrow accent band sweeps the card once per cycle (after the intro) */
@@ -528,14 +495,10 @@ usePowerPlaySlot(
 }
 
 .splash-logo {
-  width: 140px;
-  height: auto;
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
   animation: splash-logo-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 2.7s both;
-}
-
-/* outro text keeps its layout space and only fades in */
-.presented-by.splash-text {
-  animation: presented-fade-in 0.3s ease 2.85s both;
 }
 
 @keyframes splash-logo-pop {
@@ -550,15 +513,4 @@ usePowerPlaySlot(
   }
 }
 
-@keyframes presented-fade-in {
-  from {
-    opacity: 0;
-    transform: translateY(-4px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
 </style>

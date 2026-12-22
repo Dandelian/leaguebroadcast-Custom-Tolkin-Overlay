@@ -27,12 +27,13 @@
 * {
   --blue-team-color: oklch(0.6231 0.188 259.81);
   --red-team-color: oklch(0.6231 0.188 28.31);
-  --baron-color: oklch(0.581767 0.275459 301.0491);
+  --baron-color: #26614d;
   --elder-color: oklch(0.8741 0.1329 177.69);
-  --baron-color-subtle: oklch(0.581767 0.275459 301.0491 / 0.3);
+  --baron-color-subtle: rgb(38 97 77 / 0.3);
   --elder-color-subtle: oklch(0.8741 0.1329 177.69 / 0.3);
   /* Project accent. Team colors remain reserved for game state. */
-  --broadcast-accent: #8175ff;
+  --broadcast-accent: #26614d;
+  --broadcast-gradient: linear-gradient(135deg, #1f3b32 0%, #26614d 100%);
   --border-color: color-mix(in oklab, var(--broadcast-accent) 72%, transparent);
   /* Whole-pixel coverage survives browser capture and stream resampling more
      reliably than the previous 1px/1.5px brand outlines. */

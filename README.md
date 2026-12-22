@@ -1,12 +1,12 @@
-# League Broadcast Demo
+# Tolkin Tournament Overlay
 
-A Vue 3 broadcast overlay built with [`@bluebottle_gg/league-broadcast-client`](https://github.com/BlueBottleGG/leaguebroadcast-js-client). It connects to a running **LeagueBroadcast** server and renders broadcast-ready graphics on a transparent 1920×1080 canvas — designed to be layered over game footage in OBS, vMix, or any streaming tool.
+A Vue 3 tournament broadcast overlay. It connects to the configured broadcast server and renders graphics on a transparent 1920×1080 canvas — designed to be layered over game footage in OBS, vMix, or any streaming tool.
 
 Use this as a starting point for building your own broadcast overlays — add components, swap out styles, and extend to your heart's content.
 
-## LeagueBroadcast tiers
+## Feature tiers
 
-Not all graphics are available in every LeagueBroadcast tier. The table below shows which tier each component requires.
+Not all graphics are available in every feature tier. The table below shows which tier each component requires.
 
 | Tier | What's unlocked |
 |---|---|
@@ -49,7 +49,7 @@ Not all graphics are available in every LeagueBroadcast tier. The table below sh
 | **Teamfight Damage Dealt** | Post-teamfight per-player damage bars in lane order, each bar split by damage type (physical / magic / true) |
 
 Post-game content normally appears one of two ways: the caster picks a screen from the
-LeagueBroadcast app, which drives `PostGameCombined.vue` via the backend's
+broadcast control app, which drives `PostGameCombined.vue` via the backend's
 `active-component-changed` broadcast; or, for local development, the `?pggame=<id>` (load a
 specific game) and `?pgload` (load the current game) query params on the postgame route/element
 trigger the same load without a caster session. A few caster-activatable component ids have no
@@ -68,7 +68,7 @@ component in this overlay and render nothing if selected: `postgame-game-stats`,
 ## Prerequisites
 
 - [Node.js](https://nodejs.org/) 20+
-- A running [LeagueBroadcast](https://github.com/BlueBottleGG/LeagueBroadcast) server (default port `58869`)
+- A running broadcast server (default port `58869`)
 
 ## Quick start
 
@@ -102,7 +102,7 @@ Element pages and the full overlay share the same positioning CSS ([src/views/ov
 Debug query params work on any route:
 
 - `?bg=dark` — use a flat dark development background. Any CSS color is accepted, and `bg=none` forces transparency. Dev builds only: it is a no-op in production, so a leftover `?bg=` in an OBS source URL can never paint over the game feed. The default is transparent.
-- `?backendport=<port>` — connect to a LeagueBroadcast server on a non-default port instead of `58869`.
+- `?backendport=<port>` — connect to a server on a non-default port instead of `58869`.
 - `?gromp` — enable the special first-Gromp-kill announcer notification (hidden by default).
 - Element-specific params, e.g. `?pgscreen=combined` (post-game screen) — the `/ingame/elements` index lists them all per element. Scene data itself comes from the backend: run it in its mocking mode to drive the champ-select / post-game / in-game overlays without a live match.
 
@@ -236,7 +236,7 @@ client.onIngameEvents({
 
 ## Player cameras (VDO.Ninja)
 
-Develop camera layouts against the real overlay with LeagueBroadcast running in mocking mode. Configure the mock roster's `videoStreamUrl` and `iconUri` values to exercise feeds and fallbacks.
+Develop camera layouts against the real overlay with the backend running in mocking mode. Configure the mock roster's `videoStreamUrl` and `iconUri` values to exercise feeds and fallbacks.
 
 ### OBS browser source checklist
 
@@ -294,7 +294,7 @@ engagement in the left sidebar. The outer blue/red rim shows team contribution;
 each team's inner arc splits physical, magic, and true damage using the shared
 damage-type colors. Totals and team shares come from the final `objectiveDps.samples`
 entry. Type totals come from `objectiveDps.blueDamageByType` and
-`objectiveDps.redDamageByType`, added to the LeagueBroadcast backend alongside this
+`objectiveDps.redDamageByType`, added to the backend alongside this
 graphic. Older servers retain team totals, with a neutral inner arc and an
 unavailable label when type data is missing or does not reconcile.
 
@@ -323,8 +323,7 @@ and the prediction's actual winning outcome, even when it received fewer points.
 The winning row moves into the result position after a short highlight, accompanied
 by a compact result badge. Panel height stays stable through the result and exit,
 with speed-line trails on the way out. Reduced motion uses fades.
-Operator hide and transport failures do not crown a winner. Runtime requires the
-LeagueBroadcast backend update that retains completed Twitch snapshots; older
+Operator hide and transport failures do not crown a winner. Runtime requires the backend update that retains completed Twitch snapshots; older
 backends may clear the result before the overlay can read it.
 
 Develop on the standalone Twitch element routes with backend mock data covering poll,

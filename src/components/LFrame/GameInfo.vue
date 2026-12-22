@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useIngameSelector } from '@/composables/useIngame'
-import projectLogo from '@/assets/blue_bottle-logo-color-bright_outline.svg?url'
+import tolkinLogo from '@/assets/tolkin-logo-bone.png'
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import FadeTransition from '../../transitions/FadeTransition.vue'
 import { useClient } from '@/client'
@@ -12,7 +12,7 @@ const shortPatch = computed(() => patch.value?.split('.').slice(0, 2).join('.') 
 const { eventName } = useEventBranding()
 const matchName = ref<string | null>(null)
 const allInfo = computed(() => [
-  ...(eventName.value ? [eventName.value] : ['LEAGUE BROADCAST']),
+  ...(eventName.value ? [eventName.value] : ['TOLKIN']),
   ...(matchName.value ? [matchName.value] : []),
   `PATCH ${shortPatch.value}`,
 ])
@@ -44,7 +44,7 @@ onUnmounted(() => {
 
 <template>
   <div class="flex flex-row justify-between items-center pl-2.5 pr-10 py-0.5 w-full h-full">
-    <img :src="projectLogo" class="h-7 w-7 object-contain" alt="BlueBottle" />
+    <img :src="tolkinLogo" class="h-7 w-7 object-contain" alt="Tolkin" />
     <div class="info-text-slot">
       <FadeTransition mode="out-in">
         <span :key="currentInfoIndex" class="patch-text">{{ currentInfo }}</span>

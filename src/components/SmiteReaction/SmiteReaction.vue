@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { computed, onUnmounted, ref, watch } from 'vue'
-import logoUrl from '@/assets/leaguebroadcast-logo_text-color-bright_outline.png'
+import tolkinLogo from '@/assets/tolkin-logo-bone.png'
 import { Team, type smiteReactionResult } from '@bluebottle_gg/league-broadcast-client'
 import { useClient } from '@/client'
 import { usePowerPlayStackBottom } from '@/composables/usePowerPlayStack'
 
 const _logoPreload = new window.Image()
-_logoPreload.src = logoUrl
+_logoPreload.src = tolkinLogo
 
 const client = useClient()
 const smite = ref<smiteReactionResult | undefined>(undefined)
@@ -277,7 +277,7 @@ onUnmounted(() => {
           >
             POWERED BY
           </p>
-          <img :src="logoUrl" alt="LeagueBroadcast" style="height: 20px" />
+          <img :src="tolkinLogo" alt="Tolkin" style="height: 20px" />
         </div>
       </div>
     </Transition>

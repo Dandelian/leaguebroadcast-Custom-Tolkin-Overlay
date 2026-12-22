@@ -94,7 +94,7 @@ const clock = computed(() => formatGameClock(props.overview.gameTime))
 
     <!-- Event banner -->
     <div class="banner">
-      <span class="banner-text">{{ eventName || 'LEAGUE BROADCAST' }}</span>
+      <span class="banner-text">{{ eventName || 'TOLKIN' }}</span>
       <span v-if="overview.patch" class="banner-sep">|</span>
       <span v-if="shortPatch" class="banner-text banner-patch">Patch {{ shortPatch }}</span>
     </div>

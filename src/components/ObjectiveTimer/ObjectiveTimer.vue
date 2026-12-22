@@ -56,13 +56,13 @@ const formattedRespawnTime = computed(() => {
 })
 
 const backgroundColor = computed(() => {
-  if (!props.objectiveData) return '#36215C'
+  if (!props.objectiveData) return 'linear-gradient(135deg, #1f3b32, #26614d)'
   const type = objectiveType.value
   switch (type) {
     case IngameObjectiveType.BARON:
     case IngameObjectiveType.HERALD:
     case IngameObjectiveType.GRUB:
-      return '#36215C'
+      return 'linear-gradient(135deg, #1f3b32, #26614d)'
     case IngameObjectiveType.DRAGON_AIR:
       return '#2D485D'
     case IngameObjectiveType.DRAGON_CHEMTECH:
@@ -119,7 +119,7 @@ const objectiveIcon = computed(() => {
       <div
         class="respawn-timer-icon-container"
         :style="{
-          backgroundColor: backgroundColor,
+          background: backgroundColor,
         }"
       >
         <img :src="objectiveIcon" alt="Objective Icon" />

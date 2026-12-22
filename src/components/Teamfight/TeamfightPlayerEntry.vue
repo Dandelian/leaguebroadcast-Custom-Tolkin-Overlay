@@ -183,7 +183,12 @@ const buffBorderClass = computed(() => {
         {{ data?.level }}
       </div>
       <div class="flex-1 flex flex-col gap-0.5 p-0.5 area-progress">
-        <ProgressBar :progress-pct="xpPct" fill-color="#a78bfa" :mirror="mirror" class="flex-1" />
+        <ProgressBar
+          :progress-pct="xpPct"
+          fill-color="linear-gradient(135deg, #1f3b32, #26614d)"
+          :mirror="mirror"
+          class="flex-1"
+        />
         <ProgressBar
           :progress-pct="healthPct"
           fill-color="#22c55e"

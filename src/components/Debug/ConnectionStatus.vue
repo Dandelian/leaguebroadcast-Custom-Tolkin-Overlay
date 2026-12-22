@@ -20,7 +20,7 @@ const stateLabels: Record<GameState, string> = {
   <div class="status" :class="{ connected, disconnected: !connected }">
     <span class="dot" />
     <span v-if="connected"> Connected — {{ stateLabels[gameState] ?? 'Unknown' }} </span>
-    <span v-else>Disconnected — waiting for LeagueBroadcast server…</span>
+    <span v-else>Disconnected — waiting for broadcast server…</span>
   </div>
 </template>
 

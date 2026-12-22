@@ -1,32 +1,10 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref } from 'vue'
-import leagueBroadcastLogo from '@/assets/leaguebroadcast-logo_text-color-bright_outline.png'
-import blueBottleLogo from '@/assets/blue_bottle-logo-color-bright_outline.svg?url'
-import FadeTransition from '../../transitions/FadeTransition.vue'
-
-const sponsorLogos = [leagueBroadcastLogo, blueBottleLogo]
-const currentLogoIndex = ref(0)
-const logoRotationInterval = 15000 // Rotate logo every 15 seconds
-const rotationTimer = ref<number | null>(null)
-
-onMounted(() => {
-  rotationTimer.value = setInterval(() => {
-    currentLogoIndex.value = (currentLogoIndex.value + 1) % sponsorLogos.length
-  }, logoRotationInterval)
-})
-
-onUnmounted(() => {
-  if (rotationTimer.value !== null) {
-    clearInterval(rotationTimer.value)
-  }
-})
+import tolkinLogo from '@/assets/tolkin-logo-bone.png'
 </script>
 
 <template>
   <div class="logo-slot w-full h-full">
-    <FadeTransition mode="out-in">
-      <img :key="currentLogoIndex" :src="sponsorLogos[currentLogoIndex]" class="sponsor-logo" />
-    </FadeTransition>
+    <img :src="tolkinLogo" class="sponsor-logo" alt="Tolkin" />
   </div>
 </template>
 
