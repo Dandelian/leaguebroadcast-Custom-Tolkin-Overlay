@@ -127,59 +127,61 @@ const LEGEND = [
 
 <template>
   <Transition name="damage-panel">
-    <div v-if="visibleEntryCount" class="damage-panel" role="img" :aria-label="`${title} graph`">
-      <header class="panel-header">
-        <span class="brand-marker" aria-hidden="true" />
-        <h2>{{ title }}</h2>
-        <slot name="header-context" />
-        <div v-if="showsDamageTypes" class="header-legend" aria-label="Damage types">
-          <div v-for="item in LEGEND" :key="item.label" class="legend-item">
-            <span class="legend-swatch" :style="{ background: item.color }" />
-            <span class="legend-label">{{ item.label }}</span>
-          </div>
-        </div>
-        <span v-if="sponsorLogo" class="header-divider" aria-hidden="true" />
-        <img v-if="sponsorLogo" :src="sponsorLogo" :alt="sponsorName || 'Sponsor'" class="header-logo" @error="handleImageError" @load="handleImageLoad" />
-      </header>
-
-      <div class="teams-row">
-        <div
-          v-for="column in columns"
-          :key="column.side"
-          class="team-column"
-          :class="[column.side, { mirrored: column.mirrored }]"
-          :style="{ '--row-count': column.rows.length }"
-        >
-          <div
-            v-for="(entry, i) in column.rows"
-            :key="`${renderKey}:${entry.key}`"
-            class="player-row"
-            :style="{ '--row-i': i }"
-          >
-            <img
-              :src="client.getCacheUrl(entry.champion?.squareImg)"
-              class="player-icon"
-              :class="{ dead: entry.died }"
-              alt=""
-              @error="handleImageError"
-              @load="handleImageLoad"
-            />
-            <component
-              :is="entry.laneIcon"
-              v-if="entry.laneIcon"
-              class="lane-icon"
-              role="img"
-              :aria-label="entry.laneLabel"
-            />
-            <span class="player-name" :title="entry.displayName">{{ entry.displayName }}</span>
-            <div class="bar-track">
-              <div
-                class="bar-fill"
-                :class="`grow-${column.direction}`"
-                :style="{ width: barWidth(entry), background: barFill(entry, column.direction) }"
-              />
+    <div v-if="visibleEntryCount" class="damage-panel-shell">
+      <div class="damage-panel" role="img" :aria-label="`${title} graph`">
+        <header class="panel-header">
+          <span class="brand-marker" aria-hidden="true" />
+          <h2>{{ title }}</h2>
+          <slot name="header-context" />
+          <div v-if="showsDamageTypes" class="header-legend" aria-label="Damage types">
+            <div v-for="item in LEGEND" :key="item.label" class="legend-item">
+              <span class="legend-swatch" :style="{ background: item.color }" />
+              <span class="legend-label">{{ item.label }}</span>
             </div>
-            <span class="damage-value">{{ formatDamage(entry.totalDamage) }}</span>
+          </div>
+          <span v-if="sponsorLogo" class="header-divider" aria-hidden="true" />
+          <img v-if="sponsorLogo" :src="sponsorLogo" :alt="sponsorName || 'Sponsor'" class="header-logo" @error="handleImageError" @load="handleImageLoad" />
+        </header>
+
+        <div class="teams-row">
+          <div
+            v-for="column in columns"
+            :key="column.side"
+            class="team-column"
+            :class="[column.side, { mirrored: column.mirrored }]"
+            :style="{ '--row-count': column.rows.length }"
+          >
+            <div
+              v-for="(entry, i) in column.rows"
+              :key="`${renderKey}:${entry.key}`"
+              class="player-row"
+              :style="{ '--row-i': i }"
+            >
+              <img
+                :src="client.getCacheUrl(entry.champion?.squareImg)"
+                class="player-icon"
+                :class="{ dead: entry.died }"
+                alt=""
+                @error="handleImageError"
+                @load="handleImageLoad"
+              />
+              <component
+                :is="entry.laneIcon"
+                v-if="entry.laneIcon"
+                class="lane-icon"
+                role="img"
+                :aria-label="entry.laneLabel"
+              />
+              <span class="player-name" :title="entry.displayName">{{ entry.displayName }}</span>
+              <div class="bar-track">
+                <div
+                  class="bar-fill"
+                  :class="`grow-${column.direction}`"
+                  :style="{ width: barWidth(entry), background: barFill(entry, column.direction) }"
+                />
+              </div>
+              <span class="damage-value">{{ formatDamage(entry.totalDamage) }}</span>
+            </div>
           </div>
         </div>
       </div>
@@ -188,6 +190,28 @@ const LEGEND = [
 </template>
 
 <style lang="css" scoped>
+.damage-panel-shell {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 260px;
+}
+
+.damage-panel-shell::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 auto 0 -176px;
+  width: calc(100% + 372.36px);
+  background: linear-gradient(
+    to top,
+    var(--surface-strong) 0%,
+    var(--surface-strong) 25%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
 /* Bottom-flush broadcast card: same surface, border, magenta wash and sheen as
    the side info panel and gold graph title bar, squared off on the screen edge
    per the radius scale in style.css. */
