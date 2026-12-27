@@ -13,6 +13,31 @@
   height: 1080px;
 }
 
+#app .overlay-canvas {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+}
+
+#app .standard-overlay-mask {
+  mask-mode: alpha;
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: 100% 100%;
+  -webkit-mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+}
+
+#app .overlay-inhibitor-timers {
+  position: absolute;
+  bottom: 104px;
+  left: 0;
+  z-index: 101;
+  width: 285px;
+  height: 122px;
+}
+
 #app .overlay-scoreboard {
   position: absolute;
   top: 10px;

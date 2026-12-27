@@ -12,6 +12,9 @@ import { useGameClock } from '@/composables/useGameClock'
 const isInGame = useIsInGame()
 const inhibitors = useIngameSelector((s) => s.gameData.inhibitors ?? [])
 const gameTime = useGameClock()
+const props = withDefaults(defineProps<{ externalizeInhibitorTimers?: boolean }>(), {
+  externalizeInhibitorTimers: false,
+})
 
 const showInhibitorTimers = computed(() =>
   inhibitors.value.some((team) =>
@@ -29,8 +32,11 @@ const showInhibitorTimers = computed(() =>
         <GameInfo />
       </div>
       <div id="champion-info-cutout">
-        <InhibitorTimers v-if="showInhibitorTimers" class="inhibitor-detail" />
-        <ChampionDetailPanel v-else class="champion-detail" />
+        <InhibitorTimers
+          v-if="showInhibitorTimers && !props.externalizeInhibitorTimers"
+          class="inhibitor-detail"
+        />
+        <ChampionDetailPanel v-else-if="!showInhibitorTimers" class="champion-detail" />
       </div>
       <div class="lframe-footer">
         <SponsorRotation />

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
+import InhibitorTimers from '@/components/InhibitorTimers/InhibitorTimers.vue'
 import ObjectiveDamage from '@/components/ObjectiveDamage/ObjectiveDamage.vue'
 import { buildObjectiveDamage } from '@/components/ObjectiveDamage/objectiveDamageData'
 import DamageSidebar from '@/components/DamageSidebar/DamageSidebar.vue'
@@ -37,7 +38,8 @@ import KillFeed from '@/components/KillFeed/KillFeed.vue'
 import ObjectivePowerPlayContainer from '@/components/ObjectivePowerPlay/ObjectivePowerPlayContainer.vue'
 import Announcer from '@/components/Announcer/Announcer.vue'
 import DebugBackground from '@/components/Debug/DebugBackground.vue'
-import { useIngameSelector } from '@/composables/useIngame'
+import targetframeMask from '@/assets/targetframe_Mask.png'
+import { useIngameSelector, useIsInGame } from '@/composables/useIngame'
 
 const showGoldEfficiency = useIngameSelector((state) =>
   hasGoldEfficiency(state.gameData.goldEfficiency?.players),
@@ -46,6 +48,11 @@ const showDamageComposition = useIngameSelector((state) =>
   hasDamageComposition(state.gameData.damageComposition),
 )
 const showDamageFlow = useIngameSelector((state) => hasDamageFlow(state.gameData.damageFlow))
+const isInGame = useIsInGame()
+const overlayMaskStyle = {
+  maskImage: `url("${targetframeMask}")`,
+  WebkitMaskImage: `url("${targetframeMask}")`,
+}
 
 withDefaults(
   defineProps<{
@@ -86,80 +93,87 @@ const objectiveDamageVisible = useIngameSelector(
 </script>
 
 <template>
-  <div class="overlay">
-    <DebugBackground v-if="showDebugBackground" />
-    <!-- Core features available in all tiers -->
-    <Scoreboard class="overlay-scoreboard" />
-    <PlayerScoreboard class="overlay-playerscoreboard" />
-    <ObjectiveTimers class="overlay-objective-timers" />
-    <SideInfoPage
-      v-if="
-        !twitchOccupied &&
-        !objectiveDamageVisible &&
-        !objectiveSidebarOccupied &&
-        !damageSidebarVisible &&
-        !sidebarOccupied
-      "
-      class="overlay-side-info"
-    />
-    <DamageSidebar
-      :suppressed="twitchOccupied || objectiveDamageVisible || objectiveSidebarOccupied"
-      class="overlay-side-info"
-      :footer-logo="tolkinLogo"
-      footer-name="Tolkin"
-      @occupancy="sidebarOccupied = $event"
-    />
-    <ObjectiveDamage
-      class="overlay-side-info"
-      :suppressed="twitchOccupied || sidebarOccupied"
-      @occupancy="objectiveSidebarOccupied = $event"
-    />
-    <TwitchSidebar class="overlay-twitch-sidebar" @occupancy="twitchOccupied = $event" />
-    <MinimapFrame class="overlay-minimap" />
-    <LFrame class="overlay-lframe" />
-    <ObjectivePowerPlayContainer />
+  <div class="overlay-canvas">
+    <div class="overlay standard-overlay-mask" :style="overlayMaskStyle">
+      <DebugBackground v-if="showDebugBackground" />
+      <!-- Core features available in all tiers -->
+      <Scoreboard class="overlay-scoreboard" />
+      <PlayerScoreboard class="overlay-playerscoreboard" />
+      <ObjectiveTimers class="overlay-objective-timers" />
+      <SideInfoPage
+        v-if="
+          !twitchOccupied &&
+          !objectiveDamageVisible &&
+          !objectiveSidebarOccupied &&
+          !damageSidebarVisible &&
+          !sidebarOccupied
+        "
+        class="overlay-side-info"
+      />
+      <DamageSidebar
+        :suppressed="twitchOccupied || objectiveDamageVisible || objectiveSidebarOccupied"
+        class="overlay-side-info"
+        :footer-logo="tolkinLogo"
+        footer-name="Tolkin"
+        @occupancy="sidebarOccupied = $event"
+      />
+      <ObjectiveDamage
+        class="overlay-side-info"
+        :suppressed="twitchOccupied || sidebarOccupied"
+        @occupancy="objectiveSidebarOccupied = $event"
+      />
+      <TwitchSidebar class="overlay-twitch-sidebar" @occupancy="twitchOccupied = $event" />
+      <MinimapFrame class="overlay-minimap" />
+      <LFrame class="overlay-lframe" :externalize-inhibitor-timers="true" />
+      <ObjectivePowerPlayContainer />
 
-    <!-- Basic Tier only features -->
-    <SkinDisplay class="overlay-skindisplay" :team="Team.Order" />
-    <SkinDisplay class="overlay-skindisplay" :team="Team.Chaos" mirror />
-    <RuneDisplay class="overlay-skindisplay" :team="Team.Order" />
-    <RuneDisplay class="overlay-skindisplay" :team="Team.Chaos" mirror />
-    <SmiteReaction class="overlay-smitereaction" />
-    <KillFeed class="overlay-killfeed" />
-    <Announcer class="overlay-announcer" />
-    <!-- <PlayerCameras class="overlay-playercameras" /> -->
-    <!-- Recap / teamfight and Damage Flow take priority over KP; KP takes over the other charts. -->
-    <GoldGraph
-      v-if="
-        !objectiveRecapVisible &&
-        !showDamageFlow &&
-        !showDamageComposition &&
-        !killParticipationVisible &&
-        !showGoldEfficiency
-      "
-      class="overlay-player-scoreboard-gold-graph"
-      variant="player-scoreboard"
-    />
-    <GoldEfficiency
-      v-if="
-        !objectiveRecapVisible &&
-        !showDamageFlow &&
-        !showDamageComposition &&
-        !killParticipationVisible
-      "
-      class="overlay-teamfight-panels"
-    />
-    <DamageComposition
-      v-if="!objectiveRecapVisible && !showDamageFlow && !killParticipationVisible"
-      class="overlay-teamfight-panels"
-    />
-    <DamageFlow :suppressed="objectiveRecapVisible" class="overlay-teamfight-panels" />
-    <KillParticipation
-      :suppressed="objectiveRecapVisible || showDamageFlow || !killParticipationVisible"
-      class="overlay-teamfight-panels"
-    />
-    <ObjectiveRecap class="overlay-teamfight-panels" />
-    <CompactTeamfight v-if="!objectiveRecapVisible" class="overlay-teamfight" />
-    <TeamfightPanels v-if="!objectiveRecapVisible" class="overlay-teamfight-panels" />
+      <!-- Basic Tier only features -->
+      <SkinDisplay class="overlay-skindisplay" :team="Team.Order" />
+      <SkinDisplay class="overlay-skindisplay" :team="Team.Chaos" mirror />
+      <RuneDisplay class="overlay-skindisplay" :team="Team.Order" />
+      <RuneDisplay class="overlay-skindisplay" :team="Team.Chaos" mirror />
+      <SmiteReaction class="overlay-smitereaction" />
+      <KillFeed class="overlay-killfeed" />
+      <Announcer class="overlay-announcer" />
+      <!-- <PlayerCameras class="overlay-playercameras" /> -->
+      <!-- Recap / teamfight and Damage Flow take priority over KP; KP takes over the other charts. -->
+      <GoldGraph
+        v-if="
+          !objectiveRecapVisible &&
+          !showDamageFlow &&
+          !showDamageComposition &&
+          !killParticipationVisible &&
+          !showGoldEfficiency
+        "
+        class="overlay-player-scoreboard-gold-graph"
+        variant="player-scoreboard"
+      />
+      <GoldEfficiency
+        v-if="
+          !objectiveRecapVisible &&
+          !showDamageFlow &&
+          !showDamageComposition &&
+          !killParticipationVisible
+        "
+        class="overlay-teamfight-panels"
+      />
+      <DamageComposition
+        v-if="!objectiveRecapVisible && !showDamageFlow && !killParticipationVisible"
+        class="overlay-teamfight-panels"
+      />
+      <DamageFlow :suppressed="objectiveRecapVisible" class="overlay-teamfight-panels" />
+      <KillParticipation
+        :suppressed="objectiveRecapVisible || showDamageFlow || !killParticipationVisible"
+        class="overlay-teamfight-panels"
+      />
+      <ObjectiveRecap class="overlay-teamfight-panels" />
+      <CompactTeamfight v-if="!objectiveRecapVisible" class="overlay-teamfight" />
+      <TeamfightPanels v-if="!objectiveRecapVisible" class="overlay-teamfight-panels" />
+    </div>
+
+    <!-- Keep timers outside the masked subtree so they remain fully visible. -->
+    <div v-if="isInGame" class="overlay-inhibitor-timers">
+      <InhibitorTimers />
+    </div>
   </div>
 </template>
