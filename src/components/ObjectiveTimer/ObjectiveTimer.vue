@@ -145,7 +145,7 @@ const objectiveIcon = computed(() => {
   justify-content: flex-start;
   align-items: center;
   padding: 4px;
-  background-color: var(--surface-soft);
+  background-color: rgb(0 0 0 / 0.35);
 }
 
 .respawn-timer-icon-container {

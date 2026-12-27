@@ -103,7 +103,6 @@ Debug query params work on any route:
 
 - `?bg=dark` — use a flat dark development background. Any CSS color is accepted, and `bg=none` forces transparency. Dev builds only: it is a no-op in production, so a leftover `?bg=` in an OBS source URL can never paint over the game feed. The default is transparent.
 - `?backendport=<port>` — connect to a server on a non-default port instead of `58869`.
-- `?gromp` — enable the special first-Gromp-kill announcer notification (hidden by default).
 - Element-specific params, e.g. `?pgscreen=combined` (post-game screen) — the `/ingame/elements` index lists them all per element. Scene data itself comes from the backend: run it in its mocking mode to drive the champ-select / post-game / in-game overlays without a live match.
 
 ### Changing the server address

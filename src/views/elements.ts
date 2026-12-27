@@ -24,7 +24,6 @@ import TwitchSidebar from '@/components/TwitchSidebar/TwitchSidebar.vue'
 import tolkinLogo from '@/assets/tolkin-logo-bone.png'
 import SmiteReaction from '@/components/SmiteReaction/SmiteReaction.vue'
 import KillFeed from '@/components/KillFeed/KillFeed.vue'
-import Announcer from '@/components/Announcer/Announcer.vue'
 import ChampionSelectScene from '@/components/ChampionSelect/ChampionSelectScene.vue'
 import PostGameScene from '@/components/PostGame/PostGameScene.vue'
 import PlayerCameras from '@/components/PlayerCameras/PlayerCameras.vue'
@@ -190,12 +189,6 @@ export const elements: ElementDef[] = [
     slug: 'kill-feed',
     title: 'Kill Feed',
     parts: [{ component: KillFeed, class: 'overlay-killfeed' }],
-  },
-  {
-    slug: 'announcer',
-    title: 'Announcer',
-    parts: [{ component: Announcer, class: 'overlay-announcer' }],
-    demoParams: ['gromp — enable the special first-Gromp-kill announcement'],
   },
   {
     slug: 'player-cameras',

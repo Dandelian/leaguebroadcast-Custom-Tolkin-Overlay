@@ -42,8 +42,8 @@
      "more/less transparent" feedback is a one-line change:
        strong — primary panel surfaces (scoreboards, power play, …)
        soft   — secondary rows, nested tiles, small chips */
-  --surface-strong: rgb(0 0 0 / 0.65);
-  --surface-soft: rgb(0 0 0 / 0.35);
+  --surface-strong: rgb(0 0 0 / 0.75);
+  --surface-soft: rgb(0 0 0 / 0.45);
 }
 
 /* Transparent background for OBS browser-source overlays */

@@ -36,7 +36,6 @@ import SmiteReaction from '@/components/SmiteReaction/SmiteReaction.vue'
 import PlayerCameras from '@/components/PlayerCameras/PlayerCameras.vue'
 import KillFeed from '@/components/KillFeed/KillFeed.vue'
 import ObjectivePowerPlayContainer from '@/components/ObjectivePowerPlay/ObjectivePowerPlayContainer.vue'
-import Announcer from '@/components/Announcer/Announcer.vue'
 import DebugBackground from '@/components/Debug/DebugBackground.vue'
 import targetframeMask from '@/assets/targetframe_Mask.png'
 import { useIngameSelector, useIsInGame } from '@/composables/useIngame'
@@ -134,7 +133,6 @@ const objectiveDamageVisible = useIngameSelector(
       <RuneDisplay class="overlay-skindisplay" :team="Team.Chaos" mirror />
       <SmiteReaction class="overlay-smitereaction" />
       <KillFeed class="overlay-killfeed" />
-      <Announcer class="overlay-announcer" />
       <!-- <PlayerCameras class="overlay-playercameras" /> -->
       <!-- Recap / teamfight and Damage Flow take priority over KP; KP takes over the other charts. -->
       <GoldGraph

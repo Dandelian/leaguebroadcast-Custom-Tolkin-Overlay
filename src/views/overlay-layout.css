@@ -136,15 +136,6 @@
   right: 0px;
 }
 
-/* Roughly where League places its native announcements: centered, below the scoreboard */
-#app .overlay-announcer {
-  position: absolute;
-  top: 170px;
-  left: 50%;
-  transform: translateX(-50%);
-  min-width: 640px;
-}
-
 /* Champion-select scene fills the whole canvas (self-gated on active draft) */
 #app .overlay-champion-select {
   position: absolute;
