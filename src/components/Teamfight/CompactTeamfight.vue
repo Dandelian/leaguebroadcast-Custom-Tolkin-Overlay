@@ -76,18 +76,16 @@ const redOrder = (index: number) => index
   background-origin: border-box;
 }
 
-/* Blue: gradient border on left (top→bottom) and bottom (right→left), meeting at bottom-left */
+/* Blue: gradient border along the bottom, fading toward the outside edge. */
 .team-container.order {
-  background:
-    linear-gradient(to bottom, transparent, var(--blue-team-color)) left / 5px 100% no-repeat,
-    linear-gradient(to left, transparent, var(--blue-team-color)) bottom / 100% 5px no-repeat;
+  background: linear-gradient(to left, transparent, var(--blue-team-color)) bottom / 100% 5px
+    no-repeat;
 }
 
-/* Red: gradient border on right (top→bottom) and bottom (left→right), meeting at bottom-right */
+/* Red: gradient border along the bottom, fading toward the outside edge. */
 .team-container.chaos {
-  background:
-    linear-gradient(to bottom, transparent, var(--red-team-color)) right / 5px 100% no-repeat,
-    linear-gradient(to right, transparent, var(--red-team-color)) bottom / 100% 5px no-repeat;
+  background: linear-gradient(to right, transparent, var(--red-team-color)) bottom / 100% 5px
+    no-repeat;
 }
 
 .team-entry {
